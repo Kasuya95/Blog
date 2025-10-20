@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:8000", // backend Laravel
+  baseURL: "https://2495792ac975.ngrok-free.app", // backend Laravel
   withCredentials: true,            // ต้องใช้กับ Sanctum
 });
 

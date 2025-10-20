@@ -1,0 +1,113 @@
+# Blog / CMS Platform – Fullstack
+
+# 1️⃣ Laravel Migration – Users Table
+Generate a Laravel migration for a "users" table with:
+- id (auto-increment)
+- name (string)
+- email (string, unique)
+- password (string)
+- role (string, default 'user', options: 'user', 'admin')
+- created_at, updated_at timestamps
+Use SQLite for development.
+
+# 2️⃣ Laravel Migration – Categories Table
+Generate a Laravel migration for a "categories" table with:
+- id (auto-increment)
+- name (string)
+- slug (string, unique)
+- created_at, updated_at timestamps
+
+# 3️⃣ Laravel Migration – Posts Table
+Generate a Laravel migration for a "posts" table with:
+- id (auto-increment)
+- title (string)
+- content (text)
+- user_id (foreign key to users)
+- category_id (foreign key to categories, nullable)
+- published_at (timestamp, nullable)
+- created_at, updated_at timestamps
+
+# 4️⃣ Laravel Migration – Comments Table
+Generate a Laravel migration for a "comments" table with:
+- id (auto-increment)
+- post_id (foreign key to posts)
+- user_id (foreign key to users)
+- content (text)
+- created_at, updated_at timestamps
+
+# 5️⃣ Laravel Model – Post
+Generate a Laravel Eloquent model named Post:
+- relationships: belongsTo User, belongsTo Category, hasMany Comments
+- fillable fields: title, content, category_id, published_at
+
+# 6️⃣ Laravel Controller – PostController
+Generate a Laravel controller named PostController with:
+- index(): list all published posts
+- show($id): show post detail with comments
+- store(Request $request): create new post (admin only)
+- update($id, Request $request): edit post (admin only)
+- destroy($id): delete post (admin only)
+Include validation and JSON response.
+
+# 7️⃣ Laravel Controller – CommentController
+Generate a Laravel controller named CommentController with:
+- store(Request $request): create comment for a post
+- update($id, Request $request): edit comment (user only)
+- destroy($id): delete comment (user only)
+Include validation and JSON response.
+
+# 8️⃣ Laravel Controller – AuthController
+Generate a Laravel controller named AuthController using Sanctum:
+- register(): name, email, password
+- login(): email, password
+- user(): return current authenticated user
+- logout(): revoke token
+Include validation and JSON response.
+
+# 9️⃣ React Component – PostCard.jsx
+Generate a React component PostCard that:
+- displays post title, excerpt of content, category name, author name, published date
+- styled with TailwindCSS
+
+# 🔟 React Page – HomePage.jsx
+Generate a React page HomePage that:
+- fetches list of published posts from /api/posts
+- displays PostCard for each post
+- TailwindCSS layout
+
+# 11️⃣ React Page – PostDetail.jsx
+Generate a React page PostDetail that:
+- fetches post detail from /api/posts/{id}
+- displays full content, author, category, published date
+- displays list of comments
+- includes CommentForm component to add new comment
+
+# 12️⃣ React Component – CommentForm.jsx
+Generate a React component CommentForm that:
+- allows user to type comment content
+- submits comment via Axios POST to /api/comments
+- updates comment list on success
+- TailwindCSS styling
+
+# 13️⃣ React Page – AuthPage.jsx
+Generate a React page AuthPage with:
+- Login and Register tabs
+- Forms with name, email, password
+- Axios call to /api/register and /api/login
+- Stores token in localStorage
+- Redirects to HomePage on login
+- TailwindCSS styling
+
+# 14️⃣ React Page – CreatePostPage.jsx
+Generate a React page CreatePostPage that:
+- form to create new post (title, content, category)
+- submits via Axios POST to /api/posts
+- redirects to post detail page on success
+- TailwindCSS styling
+
+# 15️⃣ React Page – EditPostPage.jsx
+Generate a React page EditPostPage that:
+- form pre-filled with post data
+- allows editing title, content, category
+- submits via Axios PUT to /api/posts/{id}
+- TailwindCSS styling

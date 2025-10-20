@@ -1,4 +1,4 @@
-# 📝 Blog Platform - Full-Stack Project
+# 📝 Blog Platform 
 
 โปรเจกต์บล็อกแพลตฟอร์มที่สร้างด้วย Laravel (Backend) และ React (Frontend) ผู้ใช้สามารถลงทะเบียน, เขียนโพสต์, แสดงความคิดเห็น, และกดถูกใจได้
 

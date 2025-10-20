@@ -1,32 +1,32 @@
 # 📝 Blog Platform 
 
-โปรเจกต์บล็อกแพลตฟอร์มที่สร้างด้วย Laravel (Backend) และ React (Frontend) ผู้ใช้สามารถลงทะเบียน, เขียนโพสต์, แสดงความคิดเห็น, และกดถูกใจได้
+A full-stack blog platform project built with Laravel (Backend) and React (Frontend). Users can register, write posts, comment, and like posts.
 
 ---
 
-## ✨ คุณสมบัติหลัก (Features)
+## ✨ Features
 
--   🔐 **การยืนยันตัวตน:** ลงทะเบียน, เข้าสู่ระบบ, และออกจากระบบด้วย Laravel Sanctum
--   📝 **การจัดการโพสต์:** สร้าง, อ่าน, อัปเดต, และลบโพสต์ (CRUD)
--   💬 **ระบบความคิดเห็น:** ผู้ใช้สามารถแสดงความคิดเห็นในแต่ละโพสต์ได้
--   ❤️ **ระบบกดถูกใจ:** สามารถกดถูกใจ/เลิกถูกใจได้ทั้งโพสต์และความคิดเห็น
--   👤 **หน้าโปรไฟล์:** ดูโพสต์ทั้งหมดที่เขียนโดยผู้ใช้คนเดียว
-
----
-
-## 🛠️ เทคโนโลยีที่ใช้ (Tech Stack)
-
-| ส่วน              | เทคโนโลยี                                       |
-| ---------------- | ----------------------------------------------- |
-| **Backend**      | Laravel 11, PHP 8.2, Laravel Sanctum, SQLite    |
-| **Frontend**     | React 18, Vite, React Router, Axios             |
-| **Deployment**   | Vercel (Frontend), ngrok (Backend Development)  |
+-   🔐 **Authentication:** Register, log in, and log out using Laravel Sanctum.
+-   📝 **Post Management:** Create, Read, Update, and Delete posts (CRUD).
+-   💬 **Comment System:** Users can comment on each post.
+-   ❤️ **Like System:** Users can like/unlike both posts and comments.
+-   👤 **User Profile:** View all posts written by a single user.
 
 ---
 
-## 🚀 การติดตั้งและเริ่มใช้งาน (Getting Started)
+## 🛠️ Tech Stack
 
-### ข้อกำหนดเบื้องต้น (Prerequisites)
+| Area         | Technology                                      |
+|--------------|-------------------------------------------------|
+| **Backend**  | Laravel 11, PHP 8.2, Laravel Sanctum, SQLite    |
+| **Frontend** | React 18, Vite, React Router, Axios             |
+| **Deployment**| Vercel (Frontend), ngrok (Backend Development)  |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
 
 -   PHP >= 8.2
 -   Composer
@@ -34,80 +34,80 @@
 -   NPM / Yarn / PNPM
 -   Git
 
-### ขั้นตอนการติดตั้ง (Installation)
+### Installation Steps
 
-1.  **Clone a repository:**
+1.  **Clone the repository:**
     ```bash
     git clone <your-repository-url>
     cd blog
     ```
 
-2.  **ตั้งค่า Backend:**
+2.  **Set up the Backend:**
     ```bash
-    # เข้าไปที่โฟลเดอร์ backend
+    # Navigate to the backend folder
     cd backend
 
-    # ติดตั้ง dependencies ของ PHP
+    # Install PHP dependencies
     composer install
 
-    # คัดลอกไฟล์ .env และสร้าง application key
+    # Copy the .env file and generate the application key
     cp .env.example .env
     php artisan key:generate
 
-    # สร้างไฟล์ database.sqlite
+    # Create the database.sqlite file
     touch database/database.sqlite
 
-    # Migrate ฐานข้อมูล
+    # Run database migrations
     php artisan migrate
     ```
-    **หมายเหตุ:** ตรวจสอบให้แน่ใจว่าไฟล์ `.env` ของคุณมีการตั้งค่า `SESSION_DOMAIN` และ `SANCTUM_STATEFUL_DOMAINS` ให้รองรับ Frontend URL ของคุณ (ทั้ง local และ production)
+    **Note:** Ensure your `.env` file is configured with the correct `SESSION_DOMAIN` and `SANCTUM_STATEFUL_DOMAINS` to support your frontend URLs (both local and production).
 
-3.  **ตั้งค่า Frontend:**
+3.  **Set up the Frontend:**
     ```bash
-    # กลับไปที่ root แล้วเข้าไปที่โฟลเดอร์ frontend
+    # Go back to the root and navigate to the frontend folder
     cd ../frontend
 
-    # ติดตั้ง dependencies ของ JavaScript
+    # Install JavaScript dependencies
     npm install
     ```
-    สร้างไฟล์ `.env.local` และกำหนด URL ของ Backend API:
+    Create a `.env.local` file and define the Backend API URL:
     ```env
     VITE_API_BASE_URL=http://localhost:8000
     ```
 
-### การรันโปรเจกต์ (Running the Application)
+### Running the Application
 
-คุณต้องเปิด Terminal 2 อันเพื่อรันทั้ง Backend และ Frontend พร้อมกัน
+You need to open two separate terminals to run both the backend and frontend concurrently.
 
--   **Terminal 1: รัน Backend (Laravel)**
+-   **Terminal 1: Run the Backend (Laravel)**
     ```bash
     cd backend
     php artisan serve
-    # >> Server จะรันที่ http://localhost:8000
+    # >> Server will run at http://localhost:8000
     ```
 
--   **Terminal 2: รัน Frontend (React)**
+-   **Terminal 2: Run the Frontend (React)**
     ```bash
     cd frontend
     npm run dev
-    # >> Server จะรันที่ http://localhost:5173
+    # >> Server will run at http://localhost:5173
     ```
 
-เปิดเบราว์เซอร์ไปที่ `http://localhost:5173` เพื่อใช้งานแอปพลิเคชัน
+Now, open your browser and navigate to `http://localhost:5173` to use the application.
 
 ---
 
-## 📁 โครงสร้างโปรเจกต์ (Project Structure)
+## 📁 Project Structure
 
 ```
 .
-├── backend/      # โฟลเดอร์โปรเจกต์ Laravel
+├── backend/      # Laravel Project Folder
 │   ├── app/
 │   ├── config/
 │   ├── database/
 │   └── routes/
 │       └── api.php
-└── frontend/     # โฟลเดอร์โปรเจกต์ React
+└── frontend/     # React Project Folder
     └── src/
         ├── api/
         ├── components/
